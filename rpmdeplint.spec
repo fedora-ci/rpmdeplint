@@ -1,5 +1,5 @@
 Name:           rpmdeplint
-Version:        2.1
+Version:        2.1.1
 Release:        %autorelease
 Summary:        Tool to find errors in RPM packages in the context of their dependency graph
 License:        GPL-2.0-or-later
@@ -54,6 +54,8 @@ mv docs/_build/man/rpmdeplint.1 %{buildroot}%{_mandir}/man1/
 %pyproject_save_files rpmdeplint
 
 %check
+# The pyproject_verify_license macro is not available in EPEL
+%{?fedora:%pyproject_verify_license}
 %pytest tests/unit/ -k "not TestDependencyAnalyzer"
 # Acceptance tests do not work in mock because they require .i686 packages.
 
