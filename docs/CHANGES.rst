@@ -1,6 +1,13 @@
 Changelog
 ---------
 
+2.1.1
+~~~~~~
+
+* Update the ``COPYING`` license file to drop the obsolete FSF postal
+  address, which fixes the ``incorrect-fsf-address`` error reported by
+  rpmlint.
+
 2.1
 ~~~~~~
 
